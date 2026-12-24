@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import FadeIn from './FadeIn';
 import Magnet from './Magnet';
 import { ContactButton } from './Buttons';
+import HeroVisual from './HeroVisual';
 
 const ROLES = ['AI/ML Engineer', 'Data Engineer', 'Software Engineer'];
 
@@ -28,26 +29,6 @@ function useBuffaloTime() {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => { const i = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(i); }, []);
   return now.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit' });
-}
-
-function OrbitArt() {
-  const sats = [
-    { d: 50, dur: 14, size: 5, color: '#BBCCD7' }, { d: 66, dur: 22, size: 4, color: '#B600A8' },
-    { d: 82, dur: 31, size: 6, color: '#BE4C00' }, { d: 98, dur: 44, size: 4, color: '#7621B0' },
-  ];
-  return (
-    <div className="relative aspect-square w-full" aria-hidden>
-      <div className="absolute inset-[22%] rounded-full" style={{ background: 'radial-gradient(circle at 35% 30%, #BBCCD7 0%, #646973 45%, #18011F 100%)', boxShadow: '0 0 80px rgba(118,33,176,.45), inset -20px -20px 50px rgba(0,0,0,.55)' }} />
-      {sats.map((s, i) => (
-        <div key={i} className="absolute inset-0 flex items-center justify-center">
-          <div className="relative rounded-full border border-[#D7E2EA]/20"
-            style={{ width: `${s.d}%`, height: `${s.d}%`, animation: `spin-slow ${s.dur}s linear infinite ${i % 2 ? 'reverse' : ''}` }}>
-            <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ width: s.size * 2, height: s.size * 2, background: s.color, boxShadow: `0 0 14px ${s.color}` }} />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
 }
 
 export default function Hero() {
@@ -85,7 +66,7 @@ export default function Hero() {
       <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 w-[260px] -translate-x-1/2 -translate-y-1/2 sm:bottom-0 sm:top-auto sm:w-[360px] sm:translate-y-0 md:w-[440px] lg:w-[500px]">
         <FadeIn y={30} delay={0.6}>
           <div className="pointer-events-auto">
-            <Magnet padding={150} strength={3} className="w-full"><OrbitArt /></Magnet>
+            <Magnet padding={150} strength={3} className="w-full"><HeroVisual /></Magnet>
           </div>
         </FadeIn>
       </div>

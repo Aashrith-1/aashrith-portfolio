@@ -39,7 +39,7 @@ const ago = (iso: string) => {
 
 function Panel({ label, children, className = '' }: { label: string; children: React.ReactNode; className?: string }) {
   return (
-    <div className={`rounded-[28px] border border-[#D7E2EA]/20 bg-[#D7E2EA]/[0.04] p-5 md:rounded-[40px] md:p-8 ${className}`}>
+    <div className={`rounded-[28px] border border-[#D7E2EA]/20 bg-[#D7E2EA]/[0.04] p-5 md:rounded-[40px] md:p-6 ${className}`}>
       <p className="mb-3 text-xs font-medium uppercase tracking-[0.25em] text-[#B600A8]">{label}</p>
       {children}
     </div>
@@ -53,8 +53,8 @@ function Card({ p, index, total, progress }: { p: Project; index: number; total:
   const repo = useRepo(p.repo);
   const live = useLive(p.live);
   return (
-    <div className="mb-8 md:sticky md:top-24 md:mb-0 md:h-[96vh] lg:top-28">
-      <motion.article style={{ scale, ['--off' as string]: `${index * 28}px` }} className="md:top-[var(--off)] origin-top rounded-[40px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:rounded-[50px] sm:p-6 md:absolute md:left-0 md:right-0 md:rounded-[60px] md:p-8">
+    <div className="mb-8 md:sticky md:mb-[16vh] md:last:mb-0" style={{ top: `calc(5rem + ${index * 28}px)` }}>
+      <motion.article style={{ scale, }} className="origin-top rounded-[40px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:rounded-[50px] sm:p-6 md:rounded-[60px] md:p-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-5 sm:gap-8">
             <span className="font-black leading-[0.85] text-[#D7E2EA]" style={{ fontSize: 'clamp(3rem, 8vw, 120px)' }}>{p.number}</span>
@@ -81,13 +81,13 @@ function Card({ p, index, total, progress }: { p: Project; index: number; total:
         </div>
         <div className="mt-6 grid gap-4 md:mt-8 md:grid-cols-[40%_1fr] md:gap-5">
           <div className="flex flex-col gap-4 md:gap-5">
-            <Panel label="Situation"><p className="font-light leading-relaxed text-[#D7E2EA]" style={{ fontSize: 'clamp(0.9rem, 1.3vw, 1.1rem)' }}>{p.situation}</p></Panel>
-            <Panel label="Task"><p className="font-light leading-relaxed text-[#D7E2EA]" style={{ fontSize: 'clamp(0.9rem, 1.3vw, 1.1rem)' }}>{p.task}</p></Panel>
+            <Panel label="Situation"><p className="font-light leading-relaxed text-[#D7E2EA]" style={{ fontSize: 'clamp(0.85rem, 1.05vw, 1rem)' }}>{p.situation}</p></Panel>
+            <Panel label="Task"><p className="font-light leading-relaxed text-[#D7E2EA]" style={{ fontSize: 'clamp(0.85rem, 1.05vw, 1rem)' }}>{p.task}</p></Panel>
           </div>
           <div className="flex flex-col gap-4 md:gap-5">
             <Panel label="Action">
               <ul className="flex flex-col gap-2.5">
-                {p.action.map((a) => <li key={a} className="font-light leading-relaxed text-[#D7E2EA]" style={{ fontSize: 'clamp(0.9rem, 1.3vw, 1.1rem)' }}>— {a}</li>)}
+                {p.action.map((a) => <li key={a} className="font-light leading-relaxed text-[#D7E2EA]" style={{ fontSize: 'clamp(0.85rem, 1.05vw, 1rem)' }}>— {a}</li>)}
               </ul>
             </Panel>
             <Panel label="Result" className="flex-1">
